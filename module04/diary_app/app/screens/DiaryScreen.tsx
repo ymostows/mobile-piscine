@@ -30,14 +30,15 @@ export default function DiaryScreen({ navigation }: Props) {
   const user = auth.currentUser;
 
   useEffect(() => {
-    if (!user?.email) {
+    const userKey = user?.email ?? user?.uid ?? '';
+    if (!userKey) {
       setLoading(false);
       return;
     }
 
     const q = query(
       collection(db, 'notes'),
-      where('useremail', '==', user.email),
+      where('useremail', '==', userKey),
       orderBy('date', 'desc')
     );
 

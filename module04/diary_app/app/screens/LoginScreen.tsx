@@ -7,8 +7,8 @@ import {
   ActivityIndicator,
   StatusBar,
   Modal,
-  SafeAreaView,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { WebView, WebViewNavigation } from 'react-native-webview';
 import { LinearGradient } from 'expo-linear-gradient';
 import { BlurView } from 'expo-blur';

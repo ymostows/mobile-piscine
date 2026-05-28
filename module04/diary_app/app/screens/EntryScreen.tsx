@@ -60,7 +60,7 @@ export default function EntryScreen({ navigation, route }: Props) {
         text: text.trim(),
         icon,
         date: new Date().toISOString(),
-        useremail: auth.currentUser?.email ?? '',
+        useremail: auth.currentUser?.email ?? auth.currentUser?.uid ?? '',
       });
       navigation.goBack();
     } catch (e: any) {
